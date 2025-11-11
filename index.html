@@ -59,22 +59,99 @@
     <script>
         // Database
         const movies = [
-            { title: 'Inception', genre: 'Ciencia Ficción', rating: 4.8, year: 2010, emoji: '🎬', desc: 'Un ladrón roba secretos a través de sueños compartidos.', keywords: ['sueños', 'mente', 'acción'] },
-            { title: 'Parasite', genre: 'Thriller', rating: 4.9, year: 2019, emoji: '🎭', desc: 'Una familia pobre se infiltra en la vida de una familia rica.', keywords: ['drama', 'social', 'suspenso'] },
-            { title: 'Interstellar', genre: 'Ciencia Ficción', rating: 4.7, year: 2014, emoji: '🚀', desc: 'Exploradores viajan por un agujero de gusano espacial.', keywords: ['espacio', 'tiempo', 'viajes'] },
-            { title: 'Shawshank Redemption', genre: 'Drama', rating: 4.9, year: 1994, emoji: '⛓️', desc: 'Amistad y redención en una prisión.', keywords: ['amistad', 'esperanza', 'prisión'] },
-            { title: 'Spirited Away', genre: 'Animación', rating: 4.8, year: 2001, emoji: '🐉', desc: 'Una niña trabaja en un baño para espíritus.', keywords: ['fantasía', 'magia', 'aventura'] },
-            { title: 'The Dark Knight', genre: 'Acción', rating: 4.9, year: 2008, emoji: '🦇', desc: 'Batman enfrenta al Joker en Gotham.', keywords: ['superhéroes', 'villano', 'acción'] },
-            { title: 'Pulp Fiction', genre: 'Thriller', rating: 4.7, year: 1994, emoji: '💼', desc: 'Historias de crimen entrelazadas.', keywords: ['crimen', 'diálogos', 'violencia'] },
-            { title: 'Forrest Gump', genre: 'Drama', rating: 4.8, year: 1994, emoji: '🏃', desc: 'La vida extraordinaria de un hombre simple.', keywords: ['inspirador', 'vida', 'emocional'] },
-            { title: 'The Matrix', genre: 'Ciencia Ficción', rating: 4.7, year: 1999, emoji: '💊', desc: 'La realidad es una simulación controlada por máquinas.', keywords: ['realidad', 'acción', 'filosofía'] },
-            { title: 'Fight Club', genre: 'Drama', rating: 4.6, year: 1999, emoji: '🥊', desc: 'Un club de pelea clandestino con un giro sorprendente.', keywords: ['psicológico', 'rebeldía', 'giro'] },
-            { title: 'Gladiator', genre: 'Acción', rating: 4.6, year: 2000, emoji: '⚔️', desc: 'Un general romano busca venganza.', keywords: ['épico', 'venganza', 'acción'] },
-            { title: 'The Godfather', genre: 'Drama', rating: 4.9, year: 1972, emoji: '👔', desc: 'La saga de una familia mafiosa italiana.', keywords: ['mafia', 'familia', 'poder'] },
-            { title: 'La La Land', genre: 'Romance', rating: 4.4, year: 2016, emoji: '🎵', desc: 'Dos artistas luchan por sus sueños y se enamoran.', keywords: ['musical', 'romántico', 'sueños'] },
-            { title: 'Get Out', genre: 'Terror', rating: 4.5, year: 2017, emoji: '😱', desc: 'Un secreto terrible durante una visita familiar.', keywords: ['psicológico', 'suspenso', 'perturbador'] },
-            { title: 'Coco', genre: 'Animación', rating: 4.7, year: 2017, emoji: '💀', desc: 'Un niño viaja a la Tierra de los Muertos.', keywords: ['familia', 'música', 'emocional'] },
-            { title: 'Toy Story', genre: 'Animación', rating: 4.6, year: 1995, emoji: '🤠', desc: 'Los juguetes cobran vida.', keywords: ['amistad', 'aventura', 'infantil'] }
+            // Terror
+            { title: 'El Exorcista', genre: 'Terror', rating: 4.8, year: 1973, emoji: '👹', desc: 'Una niña poseída por un demonio aterroriza a todos.', keywords: ['posesión', 'demonio', 'clásico', 'aterrador'] },
+            { title: 'La Noche de los Muertos Vivientes', genre: 'Terror', rating: 4.5, year: 1968, emoji: '🧟', desc: 'Zombis atacan a un grupo en una granja.', keywords: ['zombis', 'apocalipsis', 'clásico', 'supervivencia'] },
+            { title: 'Halloween', genre: 'Terror', rating: 4.6, year: 1978, emoji: '🎃', desc: 'Un asesino escapa y aterroriza una ciudad.', keywords: ['asesino', 'slasher', 'icónico', 'suspenso'] },
+            { title: 'El Aro', genre: 'Terror', rating: 4.4, year: 2002, emoji: '📼', desc: 'Una cinta de video maldita mata en 7 días.', keywords: ['maldición', 'video', 'japón', 'paranormal'] },
+            { title: 'It', genre: 'Terror', rating: 4.5, year: 2017, emoji: '🤡', desc: 'Un payaso aterrador acecha a niños en un pueblo.', keywords: ['payaso', 'niños', 'Stephen King', 'miedo'] },
+            { title: 'Psicosis', genre: 'Terror', rating: 4.7, year: 1960, emoji: '🚿', desc: 'Un motel esconde oscuros secretos.', keywords: ['Hitchcock', 'clásico', 'psicológico', 'icónico'] },
+            { title: 'El Conjuro', genre: 'Terror', rating: 4.6, year: 2013, emoji: '👻', desc: 'Investigadores paranormales enfrentan un caso extremo.', keywords: ['fantasmas', 'real', 'investigación', 'escalofriante'] },
+            { title: 'Insidious', genre: 'Terror', rating: 4.4, year: 2010, emoji: '😈', desc: 'Una familia es acechada por entidades del más allá.', keywords: ['fantasmas', 'astral', 'familia', 'aterrador'] },
+            { title: 'Saw', genre: 'Terror', rating: 4.3, year: 2004, emoji: '🪚', desc: 'Un asesino elabora trampas mortales.', keywords: ['gore', 'trampas', 'juegos', 'violencia'] },
+            { title: 'Midsommar', genre: 'Terror', rating: 4.5, year: 2019, emoji: '🌻', desc: 'Un festival en Suecia revela oscuros rituales.', keywords: ['culto', 'ritual', 'perturbador', 'luz'] },
+            { title: 'Hereditary', genre: 'Terror', rating: 4.6, year: 2018, emoji: '👪', desc: 'Una familia descubre secretos aterradores.', keywords: ['familia', 'demonio', 'trauma', 'perturbador'] },
+            { title: 'El Orfanato', genre: 'Terror', rating: 4.5, year: 2007, emoji: '🏚️', desc: 'Una madre busca a su hijo en un orfanato abandonado.', keywords: ['fantasmas', 'español', 'misterio', 'emocional'] },
+            
+            // Drama
+            { title: 'La Lista de Schindler', genre: 'Drama', rating: 4.9, year: 1993, emoji: '🕯️', desc: 'Un empresario salva judíos durante el Holocausto.', keywords: ['guerra', 'heroísmo', 'histórico', 'Spielberg'] },
+            { title: 'Forrest Gump', genre: 'Drama', rating: 4.8, year: 1994, emoji: '🏃', desc: 'La vida extraordinaria de un hombre simple.', keywords: ['inspirador', 'vida', 'emocional', 'historia'] },
+            { title: 'El Padrino', genre: 'Drama', rating: 4.9, year: 1972, emoji: '👔', desc: 'La saga de una familia mafiosa italiana.', keywords: ['mafia', 'familia', 'poder', 'clásico'] },
+            { title: 'Titanic', genre: 'Drama', rating: 4.7, year: 1997, emoji: '🚢', desc: 'Amor trágico en el barco más famoso.', keywords: ['romance', 'tragedia', 'histórico', 'épico'] },
+            { title: 'Cadena Perpetua', genre: 'Drama', rating: 4.9, year: 1994, emoji: '⛓️', desc: 'Amistad y redención en una prisión.', keywords: ['amistad', 'esperanza', 'prisión', 'libertad'] },
+            { title: 'Un Sueño Posible', genre: 'Drama', rating: 4.5, year: 2009, emoji: '🏈', desc: 'Una familia adopta a un joven futbolista.', keywords: ['deportes', 'familia', 'inspirador', 'real'] },
+            { title: 'Belleza Americana', genre: 'Drama', rating: 4.6, year: 1999, emoji: '🌹', desc: 'Un hombre enfrenta su crisis de mediana edad.', keywords: ['familia', 'sociedad', 'oscuro', 'crítica'] },
+            { title: 'Manchester junto al Mar', genre: 'Drama', rating: 4.6, year: 2016, emoji: '🌊', desc: 'Un hombre enfrenta su pasado traumático.', keywords: ['trauma', 'familia', 'pérdida', 'emocional'] },
+            { title: 'La La Land', genre: 'Drama', rating: 4.4, year: 2016, emoji: '🎵', desc: 'Dos artistas luchan por sus sueños y se enamoran.', keywords: ['musical', 'romántico', 'sueños', 'jazz'] },
+            { title: '12 Años de Esclavitud', genre: 'Drama', rating: 4.7, year: 2013, emoji: '⛓️', desc: 'La historia real de un hombre esclavizado.', keywords: ['esclavitud', 'histórico', 'real', 'duro'] },
+            { title: 'Parásitos', genre: 'Drama', rating: 4.9, year: 2019, emoji: '🎭', desc: 'Una familia pobre se infiltra en la vida de ricos.', keywords: ['social', 'coreano', 'thriller', 'giro'] },
+            { title: 'Gladiador', genre: 'Drama', rating: 4.7, year: 2000, emoji: '⚔️', desc: 'Un general romano busca venganza.', keywords: ['épico', 'venganza', 'roma', 'acción'] },
+            
+            // Acción
+            { title: 'Mad Max: Furia en la Carretera', genre: 'Acción', rating: 4.7, year: 2015, emoji: '🚗', desc: 'Persecución épica en un desierto apocalíptico.', keywords: ['apocalipsis', 'autos', 'persecución', 'intenso'] },
+            { title: 'John Wick', genre: 'Acción', rating: 4.6, year: 2014, emoji: '🔫', desc: 'Un asesino retirado busca venganza.', keywords: ['venganza', 'asesino', 'coreografía', 'Keanu'] },
+            { title: 'Misión Imposible', genre: 'Acción', rating: 4.5, year: 1996, emoji: '🕵️', desc: 'Un espía enfrenta una traición interna.', keywords: ['espías', 'misiones', 'Tom Cruise', 'adrenalina'] },
+            { title: 'Matrix', genre: 'Acción', rating: 4.8, year: 1999, emoji: '💊', desc: 'La realidad es una simulación.', keywords: ['ciencia ficción', 'filosofía', 'revolucionario', 'acción'] },
+            { title: 'Los Vengadores', genre: 'Acción', rating: 4.6, year: 2012, emoji: '🦸', desc: 'Superhéroes se unen para salvar el mundo.', keywords: ['superhéroes', 'Marvel', 'equipo', 'épico'] },
+            { title: 'Duro de Matar', genre: 'Acción', rating: 4.6, year: 1988, emoji: '🏢', desc: 'Un policía enfrenta terroristas en un edificio.', keywords: ['terroristas', 'navidad', 'clásico', 'Bruce Willis'] },
+            { title: 'The Dark Knight', genre: 'Acción', rating: 4.9, year: 2008, emoji: '🦇', desc: 'Batman enfrenta al Joker.', keywords: ['Batman', 'superhéroes', 'villano', 'oscuro'] },
+            { title: 'Kill Bill', genre: 'Acción', rating: 4.6, year: 2003, emoji: '⚔️', desc: 'Una asesina busca venganza sangrienta.', keywords: ['venganza', 'samurái', 'Tarantino', 'violencia'] },
+            { title: 'Deadpool', genre: 'Acción', rating: 4.5, year: 2016, emoji: '🦹', desc: 'Un antihéroe irreverente combate el crimen.', keywords: ['comedia', 'superhéroe', 'R', 'irreverente'] },
+            { title: 'El Caballero Oscuro', genre: 'Acción', rating: 4.9, year: 2008, emoji: '🃏', desc: 'El Joker desafía a Batman en Gotham.', keywords: ['Batman', 'Joker', 'caos', 'magistral'] },
+            
+            // Ciencia Ficción
+            { title: 'Blade Runner', genre: 'Ciencia Ficción', rating: 4.7, year: 1982, emoji: '🤖', desc: 'Un cazador persigue replicantes en un futuro distópico.', keywords: ['distopía', 'androides', 'filosófico', 'cyberpunk'] },
+            { title: 'Star Wars', genre: 'Ciencia Ficción', rating: 4.8, year: 1977, emoji: '⭐', desc: 'Una galaxia lejana en guerra entre el bien y el mal.', keywords: ['espacio', 'épico', 'guerra', 'clásico'] },
+            { title: 'Interstellar', genre: 'Ciencia Ficción', rating: 4.8, year: 2014, emoji: '🚀', desc: 'Astronautas buscan un nuevo hogar para la humanidad.', keywords: ['espacio', 'tiempo', 'emocional', 'Nolan'] },
+            { title: '2001: Odisea del Espacio', genre: 'Ciencia Ficción', rating: 4.6, year: 1968, emoji: '🛸', desc: 'Un viaje épico sobre la evolución humana.', keywords: ['filosófico', 'espacio', 'clásico', 'Kubrick'] },
+            { title: 'Inception', genre: 'Ciencia Ficción', rating: 4.8, year: 2010, emoji: '🎬', desc: 'Un ladrón roba secretos a través de sueños.', keywords: ['sueños', 'mente', 'complejo', 'Nolan'] },
+            { title: 'Arrival', genre: 'Ciencia Ficción', rating: 4.6, year: 2016, emoji: '👽', desc: 'Una lingüista intenta comunicarse con alienígenas.', keywords: ['alienígenas', 'lenguaje', 'inteligente', 'emocional'] },
+            { title: 'The Martian', genre: 'Ciencia Ficción', rating: 4.6, year: 2015, emoji: '🔴', desc: 'Un astronauta sobrevive solo en Marte.', keywords: ['Marte', 'supervivencia', 'ciencia', 'optimista'] },
+            { title: 'Ex Machina', genre: 'Ciencia Ficción', rating: 4.5, year: 2014, emoji: '🤖', desc: 'Un programador evalúa una IA con conciencia.', keywords: ['IA', 'conciencia', 'filosófico', 'perturbador'] },
+            { title: 'Avatar', genre: 'Ciencia Ficción', rating: 4.6, year: 2009, emoji: '🌳', desc: 'Un marine se conecta con alienígenas en Pandora.', keywords: ['alienígenas', 'naturaleza', 'visual', 'épico'] },
+            { title: 'E.T.', genre: 'Ciencia Ficción', rating: 4.7, year: 1982, emoji: '👽', desc: 'Un niño hace amistad con un alienígena perdido.', keywords: ['amistad', 'infantil', 'emocional', 'Spielberg'] },
+            { title: 'Jurassic Park', genre: 'Ciencia Ficción', rating: 4.7, year: 1993, emoji: '🦖', desc: 'Dinosaurios reviven en un parque temático.', keywords: ['dinosaurios', 'aventura', 'clásico', 'Spielberg'] },
+            
+            // Romance
+            { title: 'Titanic', genre: 'Romance', rating: 4.7, year: 1997, emoji: '🚢', desc: 'Amor trágico en el Titanic.', keywords: ['tragedia', 'histórico', 'épico', 'emocional'] },
+            { title: 'Diario de una Pasión', genre: 'Romance', rating: 4.5, year: 2004, emoji: '💌', desc: 'Un amor que perdura toda la vida.', keywords: ['amor', 'eterno', 'emocional', 'enfermedad'] },
+            { title: 'Orgullo y Prejuicio', genre: 'Romance', rating: 4.6, year: 2005, emoji: '📖', desc: 'Elizabeth Bennet y Mr. Darcy se enamoran.', keywords: ['clásico', 'época', 'inglés', 'Jane Austen'] },
+            { title: 'Antes del Amanecer', genre: 'Romance', rating: 4.5, year: 1995, emoji: '🌅', desc: 'Dos desconocidos pasan una noche mágica en Viena.', keywords: ['conversación', 'conexión', 'europeo', 'filosófico'] },
+            { title: 'El diario de Bridget Jones', genre: 'Romance', rating: 4.3, year: 2001, emoji: '📔', desc: 'Una mujer busca el amor mientras documenta su vida.', keywords: ['comedia', 'británico', 'divertido', 'relatable'] },
+            { title: 'Ghost', genre: 'Romance', rating: 4.5, year: 1990, emoji: '👻', desc: 'Un hombre muerto protege a su amada desde el más allá.', keywords: ['fantasma', 'trágico', 'sobrenatural', 'emocional'] },
+            { title: '500 Días con Ella', genre: 'Romance', rating: 4.4, year: 2009, emoji: '💔', desc: 'Un hombre reflexiona sobre su relación fallida.', keywords: ['desamor', 'realista', 'indie', 'melancólico'] },
+            { title: 'Moulin Rouge', genre: 'Romance', rating: 4.5, year: 2001, emoji: '💃', desc: 'Amor prohibido en el París bohemio.', keywords: ['musical', 'trágico', 'visual', 'épico'] },
+            { title: 'Romeo + Julieta', genre: 'Romance', rating: 4.4, year: 1996, emoji: '⚔️', desc: 'El clásico de Shakespeare en versión moderna.', keywords: ['Shakespeare', 'trágico', 'joven', 'clásico'] },
+            { title: 'Casanova', genre: 'Romance', rating: 4.3, year: 2005, emoji: '🎭', desc: 'El famoso seductor encuentra el amor verdadero.', keywords: ['seducción', 'comedia', 'época', 'aventura'] },
+            { title: 'A Walk to Remember', genre: 'Romance', rating: 4.5, year: 2002, emoji: '⭐', desc: 'Dos jóvenes se enamoran en circunstancias difíciles.', keywords: ['joven', 'enfermedad', 'emocional', 'fe'] },
+            
+            // Thriller
+            { title: 'Seven', genre: 'Thriller', rating: 4.7, year: 1995, emoji: '🔪', desc: 'Detectives persiguen a un asesino de los 7 pecados.', keywords: ['asesino', 'pecados', 'oscuro', 'giro'] },
+            { title: 'El Silencio de los Corderos', genre: 'Thriller', rating: 4.8, year: 1991, emoji: '🦋', desc: 'Una agente busca ayuda de un psicópata brillante.', keywords: ['psicológico', 'asesino', 'inteligente', 'icónico'] },
+            { title: 'Tesis', genre: 'Thriller', rating: 4.4, year: 1996, emoji: '📹', desc: 'Una estudiante investiga videos snuff en su universidad.', keywords: ['español', 'universidad', 'suspenso', 'perturbador'] },
+            { title: 'Gone Girl', genre: 'Thriller', rating: 4.6, year: 2014, emoji: '👰', desc: 'Una esposa desaparece y su esposo es sospechoso.', keywords: ['desaparición', 'giro', 'matrimonio', 'psicológico'] },
+            { title: 'Zodiaco', genre: 'Thriller', rating: 4.6, year: 2007, emoji: '🔍', desc: 'La búsqueda del asesino del Zodiaco.', keywords: ['real', 'investigación', 'obsesión', 'misterio'] },
+            { title: 'Oldboy', genre: 'Thriller', rating: 4.7, year: 2003, emoji: '🔨', desc: 'Un hombre busca venganza tras 15 años encerrado.', keywords: ['venganza', 'coreano', 'violento', 'giro'] },
+            { title: 'La Isla Siniestra', genre: 'Thriller', rating: 4.6, year: 2010, emoji: '🏝️', desc: 'Un marshal investiga una desaparición en una isla.', keywords: ['misterio', 'psicológico', 'giro', 'Scorsese'] },
+            { title: 'Memento', genre: 'Thriller', rating: 4.7, year: 2000, emoji: '📸', desc: 'Un hombre sin memoria busca al asesino de su esposa.', keywords: ['memoria', 'no lineal', 'complejo', 'Nolan'] },
+            { title: 'Prisioneros', genre: 'Thriller', rating: 4.6, year: 2013, emoji: '👧', desc: 'Un padre busca desesperadamente a su hija secuestrada.', keywords: ['secuestro', 'desesperación', 'oscuro', 'intenso'] },
+            { title: 'Shutter Island', genre: 'Thriller', rating: 4.6, year: 2010, emoji: '🏥', desc: 'Un detective investiga un manicomio con secretos.', keywords: ['psicológico', 'manicomio', 'giro', 'misterio'] },
+            { title: 'Sicario', genre: 'Thriller', rating: 4.5, year: 2015, emoji: '🎯', desc: 'Una agente enfrenta la guerra contra el narcotráfico.', keywords: ['narcotráfico', 'violencia', 'tensión', 'realista'] },
+            { title: 'Drive', genre: 'Thriller', rating: 4.5, year: 2011, emoji: '🚗', desc: 'Un conductor se ve envuelto en un robo fallido.', keywords: ['conductor', 'violencia', 'estilo', 'neo-noir'] },
+            
+            // Animación
+            { title: 'Toy Story', genre: 'Animación', rating: 4.7, year: 1995, emoji: '🤠', desc: 'Los juguetes cobran vida cuando no hay humanos.', keywords: ['amistad', 'aventura', 'Pixar', 'infantil'] },
+            { title: 'El Rey León', genre: 'Animación', rating: 4.8, year: 1994, emoji: '🦁', desc: 'Un león joven debe reclamar su lugar como rey.', keywords: ['Disney', 'musical', 'familia', 'clásico'] },
+            { title: 'Coco', genre: 'Animación', rating: 4.8, year: 2017, emoji: '💀', desc: 'Un niño viaja a la Tierra de los Muertos.', keywords: ['familia', 'música', 'México', 'emocional'] },
+            { title: 'Up', genre: 'Animación', rating: 4.7, year: 2009, emoji: '🎈', desc: 'Un anciano vuela su casa con globos hacia la aventura.', keywords: ['aventura', 'emocional', 'amistad', 'Pixar'] },
+            { title: 'Buscando a Nemo', genre: 'Animación', rating: 4.7, year: 2003, emoji: '🐠', desc: 'Un padre busca a su hijo perdido en el océano.', keywords: ['océano', 'familia', 'aventura', 'Pixar'] },
+            { title: 'Shrek', genre: 'Animación', rating: 4.6, year: 2001, emoji: '👹', desc: 'Un ogro emprende una misión para rescatar a una princesa.', keywords: ['comedia', 'parodia', 'amistad', 'DreamWorks'] },
+            { title: 'La Bella y la Bestia', genre: 'Animación', rating: 4.7, year: 1991, emoji: '🌹', desc: 'Una joven se enamora de una bestia maldita.', keywords: ['Disney', 'musical', 'romance', 'clásico'] },
+            { title: 'Frozen', genre: 'Animación', rating: 4.5, year: 2013, emoji: '❄️', desc: 'Dos hermanas enfrentan un invierno eterno.', keywords: ['Disney', 'musical', 'hermanas', 'magia'] },
+            { title: 'Cómo Entrenar a tu Dragón', genre: 'Animación', rating: 4.7, year: 2010, emoji: '🐉', desc: 'Un vikingo hace amistad con un dragón.', keywords: ['dragones', 'amistad', 'aventura', 'DreamWorks'] },
+            { title: 'Mi Vecino Totoro', genre: 'Animación', rating: 4.7, year: 1988, emoji: '🌳', desc: 'Dos niñas descubren criaturas mágicas en el bosque.', keywords: ['Ghibli', 'magia', 'infancia', 'japonés'] },
+            { title: 'Wall-E', genre: 'Animación', rating: 4.8, year: 2008, emoji: '🤖', desc: 'Un robot solitario encuentra el amor y salva la humanidad.', keywords: ['robot', 'amor', 'ecología', 'Pixar'] },
+            { title: 'Inside Out', genre: 'Animación', rating: 4.7, year: 2015, emoji: '😊', desc: 'Las emociones de una niña luchan por ayudarla.', keywords: ['emociones', 'psicología', 'familia', 'Pixar'] }
         ];
 
         let state = {
@@ -83,7 +160,9 @@
             recommendations: [],
             prefs: '',
             selectedGenres: [],
-            modal: null
+            modal: null,
+            searchQuery: '',
+            searchHistory: []
         };
 
         const genres = ['Acción', 'Drama', 'Terror', 'Ciencia Ficción', 'Romance', 'Thriller', 'Animación'];
@@ -129,10 +208,86 @@
             render();
         }
 
+        function handleSearch(value) {
+            state.searchQuery = value.toLowerCase().trim();
+            if (state.searchQuery.length > 2) {
+                // Agregar al historial de búsqueda si no está vacío
+                if (!state.searchHistory.includes(state.searchQuery)) {
+                    state.searchHistory.push(state.searchQuery);
+                    // Mantener solo las últimas 5 búsquedas
+                    if (state.searchHistory.length > 5) {
+                        state.searchHistory.shift();
+                    }
+                }
+            }
+            render();
+        }
+
+        function clearSearch() {
+            state.searchQuery = '';
+            state.searchHistory = [];
+            render();
+        }
+
+        function getSimilarMoviesBasedOnSearch() {
+            if (state.searchHistory.length === 0) {
+                return movies.slice(0, 6);
+            }
+
+            // Buscar películas que coincidan con el historial de búsqueda
+            const searchTerms = state.searchHistory.join(' ').toLowerCase();
+            
+            const scored = movies.map(m => {
+                let score = 0;
+                
+                // Puntuación por coincidencia en título
+                if (m.title.toLowerCase().includes(searchTerms) || 
+                    searchTerms.includes(m.title.toLowerCase())) {
+                    score += 5;
+                }
+                
+                // Puntuación por coincidencia en género
+                if (searchTerms.includes(m.genre.toLowerCase())) {
+                    score += 3;
+                }
+                
+                // Puntuación por palabras clave
+                m.keywords.forEach(keyword => {
+                    if (searchTerms.includes(keyword)) {
+                        score += 2;
+                    }
+                });
+                
+                // Bonificación por rating
+                score += m.rating * 0.5;
+                
+                // Factor aleatorio pequeño para variedad
+                score += Math.random() * 0.5;
+                
+                return { ...m, score };
+            }).sort((a, b) => b.score - a.score);
+
+            return scored.slice(0, 6);
+        }
+
         function getRecommendations() {
             const prefs = state.prefs.toLowerCase();
             const favGenres = state.favorites.map(f => f.genre);
             const allGenres = [...new Set([...state.selectedGenres, ...favGenres])];
+            
+            // Guardar las preferencias en el historial de búsqueda
+            if (prefs) {
+                const prefsWords = prefs.split(' ').filter(w => w.length > 3);
+                prefsWords.forEach(word => {
+                    if (!state.searchHistory.includes(word)) {
+                        state.searchHistory.push(word);
+                    }
+                });
+                // Mantener solo las últimas 5 búsquedas
+                if (state.searchHistory.length > 5) {
+                    state.searchHistory = state.searchHistory.slice(-5);
+                }
+            }
             
             const scored = movies
                 .filter(m => !state.favorites.some(f => f.title === m.title))
@@ -149,7 +304,15 @@
             changeScreen('recommendations');
         }
 
+        function backToHomeWithRecommendations() {
+            // Las recomendaciones ya están guardadas en searchHistory
+            changeScreen('home');
+        }
+
         function renderHome() {
+            const displayMovies = getSimilarMoviesBasedOnSearch();
+            const hasSearchHistory = state.searchHistory.length > 0;
+            
             return `
                 <div class="p-6 pt-8">
                     <div class="flex items-center justify-between mb-8">
@@ -166,6 +329,34 @@
                             ${state.favorites.length > 0 ? `<span class="absolute -top-2 -right-2 bg-red-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center font-bold">${state.favorites.length}</span>` : ''}
                         </button>
                     </div>
+
+                    <div class="relative mb-6">
+                        <svg class="absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+                        </svg>
+                        <input type="text" value="${state.searchQuery}" 
+                            oninput="handleSearch(this.value)" 
+                            placeholder="Buscar películas..." 
+                            class="w-full bg-gray-800 text-white rounded-full py-3 pl-12 pr-12 focus:outline-none focus:ring-2 focus:ring-red-500" />
+                        ${state.searchQuery ? `
+                            <button onclick="clearSearch()" class="absolute right-4 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-white">
+                                <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M18 6 6 18M6 6l12 12"/>
+                                </svg>
+                            </button>
+                        ` : ''}
+                    </div>
+
+                    ${hasSearchHistory ? `
+                        <div class="bg-gradient-to-r from-blue-900 to-purple-900 rounded-2xl p-4 mb-4 flex items-center justify-between">
+                            <div class="flex-1">
+                                <p class="text-white text-xs">🔍 Mostrando películas basadas en tus búsquedas: <span class="font-bold">"${state.searchHistory.join('", "')}"</span></p>
+                            </div>
+                            <button onclick="clearSearch()" class="ml-3 bg-white bg-opacity-20 hover:bg-opacity-30 text-white px-3 py-1 rounded-full text-xs font-bold transition">
+                                Limpiar
+                            </button>
+                        </div>
+                    ` : ''}
 
                     <div class="mb-6">
                         <label class="text-gray-300 text-sm mb-2 block">¿Qué te gustaría ver hoy?</label>
@@ -191,9 +382,9 @@
                     </div>
 
                     <div>
-                        <h2 class="text-white font-bold text-lg mb-3">Populares Ahora</h2>
+                        <h2 class="text-white font-bold text-lg mb-3">${hasSearchHistory ? '🎯 Sugerencias para ti' : 'Populares Ahora'}</h2>
                         <div class="grid grid-cols-2 gap-4">
-                            ${movies.slice(0, 6).map(m => `
+                            ${displayMovies.map(m => `
                                 <div onclick='showModal(${JSON.stringify(m).replace(/'/g, "&#39;")})' 
                                     class="bg-gray-800 rounded-xl overflow-hidden cursor-pointer hover:scale-105 transition">
                                     <div class="aspect-[2/3] bg-gradient-to-br from-purple-600 to-pink-600 flex items-center justify-center text-6xl">
@@ -238,10 +429,21 @@
 
             return `
                 <div class="p-6 pt-8">
-                    <h2 class="text-white font-bold text-xl mb-6">✨ Para Ti</h2>
+                    <div class="flex items-center justify-between mb-6">
+                        <h2 class="text-white font-bold text-xl flex items-center gap-2">
+                            ✨ Para Ti
+                        </h2>
+                        <button onclick="backToHomeWithRecommendations()" class="flex items-center gap-2 bg-gray-800 hover:bg-gray-700 text-white px-4 py-2 rounded-full transition">
+                            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M19 12H5M12 19l-7-7 7-7"/>
+                            </svg>
+                            <span class="text-sm font-semibold">Volver</span>
+                        </button>
+                    </div>
+
                     <div class="bg-gradient-to-r from-purple-900 to-pink-900 rounded-2xl p-4 mb-6">
                         <p class="text-white text-sm">
-                            ${state.favorites.length > 0 ? `Basado en tus ${state.favorites.length} favoritas` : 'Recomendaciones personalizadas'}
+                            ${state.favorites.length > 0 ? `✨ Basado en tus ${state.favorites.length} favoritas y preferencias` : '✨ Recomendaciones personalizadas'}
                         </p>
                     </div>
                     <div class="space-y-4">
